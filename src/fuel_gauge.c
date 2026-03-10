@@ -199,4 +199,5 @@ int fuel_gauge_update(const struct device *charger, bool vbus_connected)
 	printk("SoC: %.2f, TTE: %.0f, TTF: %.0f\n", (double)soc, (double)tte, (double)ttf);
 
 	return 0;
+	
 }

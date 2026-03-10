@@ -12,7 +12,7 @@
 
 #include "fuel_gauge.h"
 
-#define SLEEP_TIME_MS 1000
+#define SLEEP_TIME_MS 10000
 
 #if DT_NODE_EXISTS(DT_NODELABEL(npm1300_ek_pmic))
 #define NPM13XX_DEVICE(dev) DEVICE_DT_GET(DT_NODELABEL(npm1300_ek_ ## dev))

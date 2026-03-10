@@ -7,4 +7,20 @@
 &npm1300_ek_pmic {
 	host-int-gpios = <&gpio0 4 0>;
 	pmic-int-pin = <3>;
+	wakeup-source;
+};
+
+&regulators {
+	status = "okay";
+};
+
+&power {
+	status = "okay";
+};
+
+&i2c21 {
+	lis3dh@3 {
+		compatible = "st,lis3dh";
+		reg = <0x3>;
+	};
 };

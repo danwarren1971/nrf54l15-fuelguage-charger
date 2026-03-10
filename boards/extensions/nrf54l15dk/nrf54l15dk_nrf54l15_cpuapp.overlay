@@ -27,4 +27,55 @@ arduino_i2c: &i2c21 {
 	pinctrl-0 = <&i2c21_default>;
 	pinctrl-1 = <&i2c21_sleep>;
 	pinctrl-names = "default", "sleep";
+    npm1300_ek_pmic: pmic@6b {
+        compatible = "nordic,npm1300";
+        reg = <0x6b>;
+       
+    // ship-to-active-time = <96>;
+    // long-press-reset = "one_button";
+
+
+       npm1300_ek_gpio: gpio-controller {
+           compatible = "nordic,npm1300-gpio";
+           gpio-controller;
+           #gpio-cells = <2>;
+           ngpios = <5>;
+       };
+       npm1300_ek_regulators: regulators {
+           compatible = "nordic,npm1300-regulator";
+           
+            npm1300_ek_buck1: BUCK1 {
+                regulator-min-microvolt = <1000000>;
+                regulator-max-microvolt = <3300000>;
+                regulator-init-microvolt =  <1200000>;
+                retention-microvolt = <1000000>; 
+                };
+            npm1300_ek_buck2: BUCK2 {
+                regulator-min-microvolt = <1000000>;
+                regulator-max-microvolt = <3300000>;
+                regulator-init-microvolt =  <2200000>;
+                retention-microvolt = <1000000>;   
+                };
+            };
+        npm1300_ek_charger: charger {
+			compatible = "nordic,npm1300-charger";
+			term-microvolt = <4150000>;
+			term-warm-microvolt = <4000000>;
+			current-microamp = <800000>;
+			dischg-limit-microamp = <1000000>;
+			vbus-limit-microamp = <900000>;
+			thermistor-ohms = <10000>;
+			thermistor-beta = <3380>;
+			charging-enable;
+            };
+   
+        npm1300_ek_leds: leds {
+            compatible = "nordic,npm1300-led";
+            nordic,led0-mode = "host";    
+            nordic,led1-mode = "error";    
+            nordic,led2-mode = "charging";
+            };
+      
+   };
+
 };
